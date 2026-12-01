@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>KCET Dashboard</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #1e3a8a;
+            color: white;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            font-size: 22px;
+        }
+
+        .logout {
+            color: white;
+            text-decoration: none;
+            background: #dc2626;
+            padding: 9px 16px;
+            border-radius: 7px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .welcome h1 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .predict-box {
+            margin-top: 25px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .predict-box button {
+            margin-top: 20px;
+            padding: 13px 30px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <h2>🎓 KCET College Predictor</h2>
+
+        <a href="/logout" class="logout">
+            Logout
+        </a>
+
+    </div>
+
+
+    <div class="container">
+
+        <div class="welcome">
+
+            <h1>
+                Welcome, {{ name }} 👋
+            </h1>
+
+            <p>
+                Email: {{ email }}
+            </p>
+
+        </div>
+
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>🎯 KCET Rank</h3>
+
+                <p>
+                    Enter your KCET rank to find
+                    suitable colleges.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>🏫 College Prediction</h3>
+
+                <p>
+                    Get the top colleges based
+                    on your rank.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>📊 Prediction Analysis</h3>
+
+                <p>
+                    Compare cutoff ranks and
+                    prediction scores.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>📄 PDF Report</h3>
+
+                <p>
+                    Download your final
+                    college prediction report.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="predict-box">
+
+            <h2>
+                Start Your KCET Prediction
+            </h2>
+
+            <p>
+                Enter your KCET details and find
+                your best college options.
+            </p>
+
+           <a href="{{ url_for('predict') }}" class="predict-btn">
+    Start Prediction
+</a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

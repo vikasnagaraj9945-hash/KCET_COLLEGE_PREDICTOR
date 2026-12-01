@@ -1,0 +1,9 @@
+flask
+pandas
+numpy
+mysql-connector-python
+openpyxl
+matplotlib
+scikit-learn
+reportlab
+xlsxwriter

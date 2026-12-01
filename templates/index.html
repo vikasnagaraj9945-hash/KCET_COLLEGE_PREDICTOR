@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KCET College Predictor</title>
+</head>
+
+<body>
+
+<h1>KCET College Predictor</h1>
+
+<form method="POST">
+
+Rank
+
+<input type="number" name="rank" required>
+
+<br><br>
+
+Category
+
+<select name="category">
+
+<option>GM</option>
+<option>2A</option>
+<option>2B</option>
+<option>3A</option>
+<option>3B</option>
+<option>SC</option>
+<option>ST</option>
+
+</select>
+
+<br><br>
+
+Branch
+
+<select name="branch">
+
+<option>CSE</option>
+<option>ISE</option>
+
+</select>
+
+<br><br>
+
+<button type="submit">
+
+Predict Colleges
+
+</button>
+
+</form>
+
+<hr>
+
+{% if colleges %}
+
+<table border="1">
+
+<tr>
+
+<th>College</th>
+
+<th>Branch</th>
+
+<th>Category</th>
+
+<th>Cutoff</th>
+
+<th>District</th>
+
+</tr>
+
+{% for college in colleges %}
+
+<tr>
+
+<td>{{ college.college_name }}</td>
+
+<td>{{ college.branch }}</td>
+
+<td>{{ college.category }}</td>
+
+<td>{{ college.cutoff_rank }}</td>
+
+<td>{{ college.district }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+</body>
+</html>

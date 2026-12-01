@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>KCET College Predictor</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef3f9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 60px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #173b68;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #2867e8;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 30px;
+            padding: 15px;
+            background: #2867e8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1554d1;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2867e8;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        .info {
+            margin-top: 8px;
+            color: #666;
+            font-size: 14px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <h1>KCET College Predictor</h1>
+
+
+    <form action="{{ url_for('predict') }}" method="POST">
+
+
+        <!-- ================================================= -->
+        <!-- KCET RANK -->
+        <!-- ================================================= -->
+
+        <label for="rank">
+            KCET Rank
+        </label>
+
+        <input
+            type="number"
+            id="rank"
+            name="rank"
+            placeholder="Enter your KCET rank"
+            min="1"
+            required
+        >
+
+
+        <!-- ================================================= -->
+        <!-- CATEGORY -->
+        <!-- ================================================= -->
+
+        <label for="category">
+            Category
+        </label>
+
+        <select
+            id="category"
+            name="category"
+            required
+        >
+
+            <option value="">
+                Select Category
+            </option>
+
+            <!-- GENERAL MERIT -->
+
+            <option value="GM">
+                GM - General Merit
+            </option>
+
+            <option value="GM_RURAL">
+                GM - Rural
+            </option>
+
+            <option value="GM_KANNADA">
+                GM - Kannada Medium
+            </option>
+
+
+            <!-- SC -->
+
+            <option value="SC">
+                SC - Scheduled Caste
+            </option>
+
+            <option value="SC_RURAL">
+                SC - Scheduled Caste - Rural
+            </option>
+
+            <option value="SC_KANNADA">
+                SC - Scheduled Caste - Kannada Medium
+            </option>
+
+
+            <!-- ST -->
+
+            <option value="ST">
+                ST - Scheduled Tribe
+            </option>
+
+            <option value="ST_RURAL">
+                ST - Scheduled Tribe - Rural
+            </option>
+
+            <option value="ST_KANNADA">
+                ST - Scheduled Tribe - Kannada Medium
+            </option>
+
+
+            <!-- CATEGORY 1 -->
+
+            <option value="1">
+                Category 1
+            </option>
+
+            <option value="1_RURAL">
+                Category 1 - Rural
+            </option>
+
+            <option value="1_KANNADA">
+                Category 1 - Kannada Medium
+            </option>
+
+
+            <!-- CATEGORY 2A -->
+
+            <option value="2A">
+                Category 2A
+            </option>
+
+            <option value="2A_RURAL">
+                Category 2A - Rural
+            </option>
+
+            <option value="2A_KANNADA">
+                Category 2A - Kannada Medium
+            </option>
+
+
+            <!-- CATEGORY 2B -->
+
+            <option value="2B">
+                Category 2B
+            </option>
+
+            <option value="2B_RURAL">
+                Category 2B - Rural
+            </option>
+
+            <option value="2B_KANNADA">
+                Category 2B - Kannada Medium
+            </option>
+
+
+            <!-- CATEGORY 3A -->
+
+            <option value="3A">
+                Category 3A
+            </option>
+
+            <option value="3A_RURAL">
+                Category 3A - Rural
+            </option>
+
+            <option value="3A_KANNADA">
+                Category 3A - Kannada Medium
+            </option>
+
+
+            <!-- CATEGORY 3B -->
+
+            <option value="3B">
+                Category 3B
+            </option>
+
+            <option value="3B_RURAL">
+                Category 3B - Rural
+            </option>
+
+            <option value="3B_KANNADA">
+                Category 3B - Kannada Medium
+            </option>
+
+
+            <!-- HYDERABAD KARNATAKA -->
+
+            <option value="HK" disabled>
+                Hyderabad-Karnataka (HK) - Data Not Available
+            </option>
+
+        </select>
+
+        <div class="info">
+            Rural and Kannada Medium options use the corresponding
+            reservation codes available in the database.
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- BRANCH -->
+        <!-- ================================================= -->
+
+        <label for="branch">
+            Branch
+        </label>
+
+        <select
+            id="branch"
+            name="branch"
+            required
+        >
+
+            <option value="">
+                Select Branch
+            </option>
+
+
+            <!-- ================================================= -->
+            <!-- COMPUTER / IT -->
+            <!-- ================================================= -->
+
+            <option value="CSE">
+                Computer Science and Engineering (CSE)
+            </option>
+
+            <option value="ISE">
+                Information Science and Engineering (ISE)
+            </option>
+
+            <option value="AIML">
+                Artificial Intelligence and Machine Learning (AI/ML)
+            </option>
+
+            <option value="AIDS">
+                Artificial Intelligence and Data Science (AI&DS)
+            </option>
+
+            <option value="CSD">
+                Computer Science and Design (CSD)
+            </option>
+
+            <option value="CY">
+                Computer Science and Engineering - Cyber Security (CY)
+            </option>
+
+            <option value="CD">
+                Computer Science and Engineering - Data Science (CD)
+            </option>
+
+            <option value="CS">
+                Computer Science and Engineering (CS)
+            </option>
+
+            <option value="CC">
+                Computer and Communication Engineering (CC)
+            </option>
+
+            <option value="CE">
+                Computer Engineering (CE)
+            </option>
+
+            <option value="DS">
+                Data Science (DS)
+            </option>
+
+            <option value="IOT">
+                Internet of Things (IoT)
+            </option>
+
+            <option value="IS">
+                Information Science (IS)
+            </option>
+
+            <option value="ID">
+                Information Technology / Information Design (ID)
+            </option>
+
+            <option value="II">
+                Electronics and Communication - Industrial Integrated (II)
+            </option>
+
+
+            <!-- ================================================= -->
+            <!-- ELECTRONICS -->
+            <!-- ================================================= -->
+
+            <option value="EC">
+                Electronics and Communication Engineering (EC)
+            </option>
+
+            <option value="ECE">
+                Electrical and Computer Engineering (ECE)
+            </option>
+
+            <option value="EEE">
+                Electrical and Electronics Engineering (EEE)
+            </option>
+
+            <option value="EI">
+                Electronics and Instrumentation Engineering (EI)
+            </option>
+
+            <option value="EIE">
+                Electronics and Instrumentation Engineering (EIE)
+            </option>
+
+            <option value="ETI">
+                Electronics and Telecommunication / Instrumentation Engineering (ETI)
+            </option>
+
+            <option value="TEC">
+                Telecommunication Engineering (TEC)
+            </option>
+
+            <option value="TEEE">
+                Electronics and Electrical Engineering (TEEE)
+            </option>
+
+            <option value="TCCS">
+                Computer and Communication / Communication Systems (TCCS)
+            </option>
+
+            <option value="TCSE">
+                Telecommunication and Computer Science Engineering (TCSE)
+            </option>
+
+            <option value="TCST">
+                Telecommunication and Computer Science Technology (TCST)
+            </option>
+
+            <option value="TIS">
+                Telecommunication and Information Systems (TIS)
+            </option>
+
+            <option value="TIST">
+                Telecommunication and Information Systems Technology (TIST)
+            </option>
+
+            <option value="TIT">
+                Telecommunication and Information Technology (TIT)
+            </option>
+
+
+            <!-- ================================================= -->
+            <!-- CORE ENGINEERING -->
+            <!-- ================================================= -->
+
+            <option value="ME">
+                Mechanical Engineering (ME)
+            </option>
+
+            <option value="CE">
+                Civil Engineering (CE)
+            </option>
+
+            <option value="AE">
+                Aeronautical Engineering (AE)
+            </option>
+
+            <option value="AUTO">
+                Automobile Engineering (AUTO)
+            </option>
+
+            <option value="IP">
+                Industrial and Production Engineering (IP)
+            </option>
+
+            <option value="IEM">
+                Industrial Engineering and Management (IEM)
+            </option>
+
+            <option value="MDE">
+                Mechanical Design Engineering (MDE)
+            </option>
+
+            <option value="MIN">
+                Mining Engineering (MIN)
+            </option>
+
+            <option value="MSM">
+                Manufacturing Science and Engineering (MSM)
+            </option>
+
+            <option value="M">
+                Mechanical Engineering / Manufacturing (M)
+            </option>
+
+
+            <!-- ================================================= -->
+            <!-- BIO / CHEMICAL / ENVIRONMENT -->
+            <!-- ================================================= -->
+
+            <option value="BT">
+                Biotechnology (BT)
+            </option>
+
+            <option value="BM">
+                Biomedical Engineering (BM)
+            </option>
+
+            <option value="BR">
+                Biomedical and Robotic Engineering (BR)
+            </option>
+
+            <option value="CHE">
+                Chemical Engineering (CHE)
+            </option>
+
+            <option value="ENV">
+                Environmental Engineering (ENV)
+            </option>
+
+            <option value="AGRI">
+                Agricultural Engineering (AGRI)
+            </option>
+
+
+            <!-- ================================================= -->
+            <!-- DESIGN / ARCHITECTURE -->
+            <!-- ================================================= -->
+
+            <option value="AR">
+                Architecture (AR)
+            </option>
+
+            <option value="FD">
+                Fashion Design (FD)
+            </option>
+
+            <option value="LSAD">
+                Lifestyle and Accessory Design (LSAD)
+            </option>
+
+
+            <!-- ================================================= -->
+            <!-- ROBOTICS / AI -->
+            <!-- ================================================= -->
+
+            <option value="RA">
+                Robotics and Automation (RA)
+            </option>
+
+            <option value="RAI">
+                Robotics and Artificial Intelligence (RAI)
+            </option>
+
+
+            <!-- ================================================= -->
+            <!-- TEXTILE -->
+            <!-- ================================================= -->
+
+            <option value="TEXT">
+                Textile Technology (TEXT)
+            </option>
+
+            <option value="SILK">
+                Silk Technology (SILK)
+            </option>
+
+
+            <!-- ================================================= -->
+            <!-- SPECIALIZED -->
+            <!-- ================================================= -->
+
+            <option value="PST">
+                Polymer Science and Technology (PST)
+            </option>
+
+            <option value="TBB">
+                Bio Technology / Biological Engineering (TBB)
+            </option>
+
+            <option value="TBT">
+                Textile / Bio Technology (TBT)
+            </option>
+
+            <option value="TC">
+                Telecommunication Engineering (TC)
+            </option>
+
+            <option value="TE">
+                Tool Engineering (TE)
+            </option>
+
+            <option value="TP">
+                Petrochemical / Petroleum Engineering (TP)
+            </option>
+
+            <option value="TR">
+                Robotics / Related Engineering (TR)
+            </option>
+
+            <option value="TRA">
+                Transportation / Related Engineering (TRA)
+            </option>
+
+
+            <!-- ================================================= -->
+            <!-- OTHER DATABASE BRANCHES -->
+            <!-- ================================================= -->
+
+            <option value="A">
+                Engineering Course (A)
+            </option>
+
+            <option value="D">
+                Engineering Course (D)
+            </option>
+
+            <option value="CTM">
+                Construction Technology and Management (CTM)
+            </option>
+
+            <option value="ITAR">
+                Information Technology - Augmented / Virtual Reality (ITAR)
+            </option>
+
+            <option value="ITDA">
+                Information Technology - Data Analytics (ITDA)
+            </option>
+
+            <option value="TMA">
+                Technology / Manufacturing Engineering (TMA)
+            </option>
+
+            <option value="TMC">
+                Technology / Manufacturing and Computing (TMC)
+            </option>
+
+            <option value="VLSI">
+                VLSI Design and Technology (VLSI)
+            </option>
+
+
+        </select>
+
+
+        <!-- ================================================= -->
+        <!-- START PREDICTION -->
+        <!-- ================================================= -->
+
+        <button type="submit">
+            Start Prediction
+        </button>
+
+
+    </form>
+
+
+    <!-- ================================================= -->
+    <!-- BACK TO DASHBOARD -->
+    <!-- ================================================= -->
+
+    <a
+        class="back"
+        href="{{ url_for('dashboard') }}"
+    >
+        ← Back to Dashboard
+    </a>
+
+
+</div>
+
+</body>
+
+</html>

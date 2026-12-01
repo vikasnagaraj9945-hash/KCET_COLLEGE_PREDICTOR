@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KCET Prediction Results</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef3f9;
+            color: #173b68;
+        }
+
+        .container {
+            width: 94%;
+            max-width: 1400px;
+            margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.10);
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 38px;
+            color: #173b68;
+        }
+
+        .details {
+            padding: 18px 20px;
+            background: #f3f6fa;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-size: 18px;
+        }
+
+        .count {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        /* BUTTONS */
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .download,
+        .back {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .download {
+            background: #16a34a;
+        }
+
+        .download:hover {
+            background: #15803d;
+        }
+
+        .back {
+            background: #2563eb;
+        }
+
+        .back:hover {
+            background: #1d4ed8;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1200px;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+            padding: 14px 12px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: middle;
+        }
+
+        tr:nth-child(even) {
+            background: #f7f9fc;
+        }
+
+        tr:hover {
+            background: #eef4ff;
+        }
+
+        .score {
+            font-weight: bold;
+        }
+
+        .chance {
+            display: inline-block;
+            padding: 8px 13px;
+            border-radius: 20px;
+            background: #dcfce7;
+            color: #166534;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* NO RESULTS */
+
+        .no-results {
+            padding: 20px;
+            background: #fff3cd;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #664d03;
+        }
+
+        @media (max-width: 700px) {
+
+            .container {
+                width: 96%;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .details {
+                font-size: 16px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <h1>
+        KCET Prediction Results
+    </h1>
+
+
+    <!-- ========================= -->
+    <!-- STUDENT DETAILS -->
+    <!-- ========================= -->
+
+    <div class="details">
+
+        <strong>Your Rank:</strong>
+        {{ rank }}
+
+        &nbsp; | &nbsp;
+
+        <strong>Category:</strong>
+        {{ category }}
+
+        &nbsp; | &nbsp;
+
+        <strong>Branch:</strong>
+        {{ branch }}
+
+    </div>
+
+
+    {% if results %}
+
+
+        <!-- ========================= -->
+        <!-- RESULT COUNT -->
+        <!-- ========================= -->
+
+        <div class="count">
+
+            {{ results|length }}
+            college(s) found for your selection.
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- DOWNLOAD + BACK BUTTON -->
+        <!-- ========================= -->
+
+        <div class="actions">
+
+            <a
+                href="{{ url_for('download_report') }}"
+                class="download"
+            >
+                📄 Download Prediction Report
+            </a>
+
+
+            <a
+                href="{{ url_for('predict') }}"
+                class="back"
+            >
+                ← Try Another Prediction
+            </a>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- RESULTS TABLE -->
+        <!-- ========================= -->
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>
+                            College Code
+                        </th>
+
+                        <th>
+                            College Name
+                        </th>
+
+                        <th>
+                            Branch
+                        </th>
+
+                        <th>
+                            Category
+                        </th>
+
+                        <th>
+                            Round
+                        </th>
+
+                        <th>
+                            Cutoff Rank
+                        </th>
+
+                        <th>
+                            District
+                        </th>
+
+                        <th>
+                            Prediction Score
+                        </th>
+
+                        <th>
+                            Chance
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                {% for college in results %}
+
+                    <tr>
+
+                        <td>
+                            {{ loop.index }}
+                        </td>
+
+
+                        <td>
+                            <strong>
+                                {{ college.college_code }}
+                            </strong>
+                        </td>
+
+
+                        <td>
+                            {{ college.college_name }}
+                        </td>
+
+
+                        <td>
+                            {{ college.branch }}
+                        </td>
+
+
+                        <td>
+                            {{ college.category }}
+                        </td>
+
+
+                        <td>
+                            {{ college.round }}
+                        </td>
+
+
+                        <td>
+                            <strong>
+                                {{ college.cutoff_rank }}
+                            </strong>
+                        </td>
+
+
+                        <td>
+                            {{ college.district }}
+                        </td>
+
+
+                        <td class="score">
+
+                            {{ college.prediction_score }}%
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="chance">
+
+                                🟢
+                                {{ college.preference }}
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- BOTTOM BUTTONS -->
+        <!-- ========================= -->
+
+        <div class="actions">
+
+            <a
+                href="{{ url_for('download_report') }}"
+                class="download"
+            >
+                📄 Download Prediction Report
+            </a>
+
+
+            <a
+                href="{{ url_for('predict') }}"
+                class="back"
+            >
+                ← Try Another Prediction
+            </a>
+
+        </div>
+
+
+    {% else %}
+
+
+        <!-- ========================= -->
+        <!-- NO RESULTS -->
+        <!-- ========================= -->
+
+        <div class="no-results">
+
+            No colleges found for the selected
+            rank, category and branch.
+
+        </div>
+
+
+        <div class="actions">
+
+            <a
+                href="{{ url_for('predict') }}"
+                class="back"
+            >
+                ← Try Another Prediction
+            </a>
+
+        </div>
+
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
